@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - void_uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  void_uploads:

@@ -1,11 +1,37 @@
-<div align="center">
+# VOID.LOL
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Your identity. Your rules.** — A customizable link-in-bio, live profile studio, privacy-preserving analytics, and signature-verified media hosting platform.
 
-  <h1>Built with AI Studio</h2>
+## Architecture
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Frontend**: React 19, TypeScript, Tailwind CSS v4, Motion, React Router, Lucide Icons
+- **Backend**: Express + Vite middleware (`server.ts`) on port `3000`
+- **Database & Auth**: Firebase Authentication (Google Sign-In) & Cloud Firestore with hardened security rules (`firestore.rules`)
+- **Media Hosting**: Signature-validated uploads (`/api/files/upload`) stored with randomized UUID names and strict `Content-Security-Policy` headers
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+npm run start
+```
+
+## Automated Checks
+
+```bash
+npm run lint
+npx tsx tests/void.test.ts
+npx eslint firestore.rules
+```
+
+## Optional External Secrets (.env)
+
+- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` for Stripe Checkout and verified payment webhooks
+- `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` for Discord OAuth2 profile connection

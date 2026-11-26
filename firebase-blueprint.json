@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Maps a unique lowercase username to an owner UID to enforce case-insensitive uniqueness.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Private account metadata, 2FA secrets/recovery hashes, session revocation watermark, and PII isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["owner", "administrator", "moderator", "support", "analyst", "user"] },
+        "membershipTier": { "type": "string", "enum": ["free", "premium"] },
+        "twoFactorEnabled": { "type": "boolean" },
+        "totpSecret": { "type": "string", "maxLength": 128 },
+        "recoveryCodeHashes": { "type": "array" },
+        "recoveryEmail": { "type": "string", "maxLength": 254 },
+        "sessionInvalidatedBefore": { "type": "number" },
+        "discordId": { "type": "string", "maxLength": 64 },
+        "usernameHistory": { "type": "array" },
+        "redeemedCode": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "membershipTier", "twoFactorEnabled", "createdAt", "updatedAt"]
+    },
+    "UserSession": {
+      "title": "UserSession",
+      "description": "Active or revoked browser session record for a user account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "deviceLabel": { "type": "string", "maxLength": 120 },
+        "userAgentSummary": { "type": "string", "maxLength": 200 },
+        "active": { "type": "boolean" },
+        "lastActiveAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "deviceLabel", "userAgentSummary", "active", "lastActiveAt", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public VOID.LOL link-in-bio profile with full appearance, layout, effects, links, music, metadata, and badges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uidNumber": { "type": "number" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-z0-9_\\-]+$" },
+        "alias": { "type": "string", "maxLength": 32 },
+        "displayName": { "type": "string", "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "pronouns": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 64 },
+        "statusMessage": { "type": "string", "maxLength": 120 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "bannerUrl": { "type": "string", "maxLength": 500 },
+        "layout": {
+          "type": "string",
+          "enum": ["classic-glass", "minimal", "transparent", "split-screen", "vertical-creator", "compact", "expanded", "floating-card"]
+        },
+        "appearance": { "type": "object" },
+        "effects": { "type": "object" },
+        "music": { "type": "object" },
+        "socialLinks": { "type": "array" },
+        "customButtons": { "type": "array" },
+        "secondTab": { "type": "object" },
+        "discordConnection": { "type": "object" },
+        "metadata": { "type": "object" },
+        "earnedBadges": { "type": "array" },
+        "hiddenBadges": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "allowIndexing": { "type": "boolean" },
+        "isSuspended": { "type": "boolean" },
+        "suspensionReason": { "type": "string", "maxLength": 300 },
+        "viewsCount": { "type": "number" },
+        "clicksCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "uidNumber", "username", "displayName", "layout", "isPublic", "isSuspended", "viewsCount", "clicksCount", "createdAt", "updatedAt"]
+    },
+    "MediaFile": {
+      "title": "MediaFile",
+      "description": "Hosted media or custom font file metadata uploaded by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "storedName": { "type": "string", "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["image", "video", "audio", "font"] },
+        "sizeBytes": { "type": "number" },
+        "url": { "type": "string", "maxLength": 500 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "moderationStatus": { "type": "string", "enum": ["active", "flagged", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "fileName", "storedName", "mimeType", "category", "sizeBytes", "url", "visibility", "moderationStatus", "createdAt"]
+    },
+    "CommunityTheme": {
+      "title": "CommunityTheme",
+      "description": "User-published profile theme preset in the Community Theme Marketplace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorUsername": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 240 },
+        "layout": {
+          "type": "string",
+          "enum": ["classic-glass", "minimal", "transparent", "split-screen", "vertical-creator", "compact", "expanded", "floating-card"]
+        },
+        "appearance": { "type": "object" },
+        "effects": { "type": "object" },
+        "previewImageUrl": { "type": "string", "maxLength": 500 },
+        "tags": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "usesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorUsername", "title", "description", "layout", "appearance", "effects", "isPublic", "usesCount", "createdAt", "updatedAt"]
+    },
+    "CustomDomain": {
+      "title": "CustomDomain",
+      "description": "Creator custom domain binding with DNS verification challenge token and verification status.",
+      "type": "object",
+      "properties": {
+        "domain": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 32 },
+        "txtToken": { "type": "string", "maxLength": 64 },
+        "verified": { "type": "boolean" },
+        "verificationProof": { "type": "string", "maxLength": 256 },
+        "verifiedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["domain", "ownerUid", "username", "txtToken", "verified", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification entry for security alerts, badge awards, premium upgrades, and moderation updates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 100 },
+        "body": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["security", "badge", "premium", "moderation", "system"] },
+        "read": { "type": "boolean" },
+        "actionUrl": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "body", "category", "read", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Privacy-preserving profile view or link click event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "profileUid": { "type": "string", "maxLength": 128 },
+        "eventType": { "type": "string", "enum": ["view", "click"] },
+        "linkId": { "type": "string", "maxLength": 64 },
+        "referrerCategory": { "type": "string", "enum": ["direct", "discord", "x", "youtube", "github", "search", "other"] },
+        "deviceCategory": { "type": "string", "enum": ["desktop", "mobile", "tablet"] },
+        "dayKey": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "profileUid", "eventType", "referrerCategory", "deviceCategory", "dayKey", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "User-submitted report for profiles, files, copyright claims, or appeals.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["profile", "file", "copyright", "appeal"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterUid", "targetType", "targetId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "RedeemCode": {
+      "title": "RedeemCode",
+      "description": "Admin-issued redeem code for Premium entitlement.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 64 },
+        "tier": { "type": "string", "enum": ["premium"] },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "tier", "maxUses", "usedCount", "active", "createdBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted server-side admin role registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["owner", "administrator", "moderator", "support", "analyst"] },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "grantedBy", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration and feature flags.",
+      "type": "object",
+      "properties": {
+        "premiumPriceEur": { "type": "number" },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "registrationOpen": { "type": "boolean" },
+        "leaderboardEnabled": { "type": "boolean" },
+        "fileHostingEnabled": { "type": "boolean" },
+        "freeStorageLimitMb": { "type": "number" },
+        "premiumStorageLimitMb": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["premiumPriceEur", "registrationOpen", "leaderboardEnabled", "fileHostingEnabled", "freeStorageLimitMb", "premiumStorageLimitMb", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Case-insensitive username reservation lookup."
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Private PII, 2FA secrets, recovery hashes, and role/membership entitlements for the user."
+    },
+    "/users/{uid}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/UserSession" },
+      "description": "Tracked device sessions for active session management and remote sign-out."
+    },
+    "/profiles/{uid}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public profile customization, metadata, and link data."
+    },
+    "/mediaFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/MediaFile" },
+      "description": "Hosted media and custom font files belonging to users."
+    },
+    "/communityThemes/{themeId}": {
+      "schema": { "$ref": "#/entities/CommunityTheme" },
+      "description": "Community-published profile themes and preset sharing gallery."
+    },
+    "/customDomains/{domainId}": {
+      "schema": { "$ref": "#/entities/CustomDomain" },
+      "description": "Creator custom domain mappings and DNS verification status."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Per-user security, badge, premium, and moderation notifications."
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Privacy-preserving profile view and link click events."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Trust and safety reports and appeals."
+    },
+    "/redeemCodes/{code}": {
+      "schema": { "$ref": "#/entities/RedeemCode" },
+      "description": "Premium membership redeem codes."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative audit logs."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin role registry."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global platform feature flags and pricing."
+    }
+  }
+}

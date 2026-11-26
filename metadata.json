@@ -1,0 +1,6 @@
+{
+  "name": "VOID.LOL",
+  "description": "Your identity. Your rules. Modern link-in-bio profiles, live customization, analytics, and secure media hosting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
